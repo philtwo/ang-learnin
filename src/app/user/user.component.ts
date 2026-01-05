@@ -5,10 +5,9 @@ import {
   input,
   Input,
   output,
-  Output,
-} from '@angular/core';
-import { User } from './user.model';
-import { CardComponent } from '../shared/card/card.component';
+  Output
+} from "@angular/core";
+import { User } from "./user.model";
 
 // type User = {
 //   id: string;
@@ -17,11 +16,9 @@ import { CardComponent } from '../shared/card/card.component';
 // };
 
 @Component({
-  selector: 'app-user',
-  standalone: true,
-  imports: [CardComponent],
-  templateUrl: './user.component.html',
-  styleUrl: './user.component.css',
+  selector: "app-user",
+  templateUrl: "./user.component.html",
+  styleUrl: "./user.component.css"
 })
 export class UserComponent {
   @Input({ required: true }) user!: User;
@@ -31,7 +28,7 @@ export class UserComponent {
   // select = output<string>() --> new way to use outputs, cleaner code but not as common...
 
   get imagePath() {
-    return 'assets/users/' + this.user.avatar;
+    return "assets/users/" + this.user.avatar;
   }
 
   onSelectUser() {
